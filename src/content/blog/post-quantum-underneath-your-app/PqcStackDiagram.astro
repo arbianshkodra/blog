@@ -1,0 +1,293 @@
+---
+// Self-contained, theme-aware SVG diagram for "Post-quantum migration lives underneath your app".
+// Adapts automatically to both prefers-color-scheme and the footer light/dark toggle (html.dark).
+---
+
+<figure class="pqc-diagram not-prose my-8">
+  <svg
+    viewBox="0 0 560 476"
+    width="560"
+    height="476"
+    role="img"
+    aria-labelledby="pqc-diagram-title pqc-diagram-desc"
+    class="block h-auto w-full"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title id="pqc-diagram-title">
+      Where post-quantum cryptography migration happens across the web stack
+    </title>
+    <desc id="pqc-diagram-desc">
+      Four-layer stack diagram. Layer 04 (application and config, highlighted as
+      your work) covers keeping TLS 1.3 on, dropping pinned legacy curves,
+      patching runtimes and base images, and inventorying your own keys such as
+      JWTs, SSH, and KMS. Layers 03 (runtimes and crypto libraries), 02 (edge,
+      cloud load balancers, and certificate authorities), and 01 (browsers, OS,
+      and messaging clients) are highlighted as upstream layers that ship
+      post-quantum defaults automatically. A footer notes that symmetric crypto
+      such as AES-256 and password hashes are not the target.
+    </desc>
+
+    <!-- Outer frame -->
+    <rect x="1" y="1" width="558" height="474" rx="4" class="pqc-frame" />
+
+    <!-- Header bar -->
+    <line x1="1" y1="36" x2="559" y2="36" class="pqc-divider" />
+    <text x="14" y="23" class="pqc-header-title">
+      # where the post-quantum migration lives
+    </text>
+
+    <!-- Legend -->
+    <rect x="394" y="13" width="8" height="8" rx="1" class="pqc-dot-amber" />
+    <text x="406" y="21" class="pqc-legend">yours</text>
+    <rect x="466" y="13" width="8" height="8" rx="1" class="pqc-dot-green" />
+    <text x="478" y="21" class="pqc-legend">upstream</text>
+
+    <!-- Layer 04: Application & config (YOUR WORK - amber accent) -->
+    <rect x="14" y="50" width="532" height="88" rx="3" class="pqc-card-amber" />
+    <rect x="14" y="50" width="4" height="88" rx="1" class="pqc-bar-amber" />
+    <text x="30" y="73" class="pqc-layer-num-amber">04</text>
+    <text x="56" y="73" class="pqc-layer-title">application &amp; config</text>
+    <rect x="446" y="59" width="88" height="20" rx="2" class="pqc-badge-bg-amber" />
+    <text x="490" y="73" text-anchor="middle" class="pqc-badge-amber">
+      YOUR WORK
+    </text>
+    <text x="30" y="98" class="pqc-body">
+      keep TLS 1.3 on; drop pinned curves and ciphers
+    </text>
+    <text x="30" y="119" class="pqc-muted">
+      patch base images; inventory own keys (JWT, SSH, KMS)
+    </text>
+
+    <!-- Upward inheritance connector -->
+    <line x1="158" y1="157" x2="158" y2="142" class="pqc-arrow" />
+    <polyline points="154,147 158,141 162,147" class="pqc-arrow" fill="none" />
+    <text x="170" y="153" class="pqc-connector">
+      inherits defaults via normal updates
+    </text>
+
+    <!-- Layer 03: Runtimes & crypto libraries (UPSTREAM - green accent) -->
+    <rect x="14" y="162" width="532" height="80" rx="3" class="pqc-card-green" />
+    <rect x="14" y="162" width="4" height="80" rx="1" class="pqc-bar-green" />
+    <text x="30" y="185" class="pqc-layer-num-green">03</text>
+    <text x="56" y="185" class="pqc-layer-title">
+      runtimes &amp; crypto libraries
+    </text>
+    <rect x="452" y="171" width="82" height="20" rx="2" class="pqc-badge-bg-green" />
+    <text x="493" y="185" text-anchor="middle" class="pqc-badge-green">
+      UPSTREAM
+    </text>
+    <text x="30" y="209" class="pqc-body">
+      OpenSSL 3.5+, BoringSSL, Go 1.24+, .NET, Node
+    </text>
+    <text x="30" y="229" class="pqc-muted">
+      ships X25519MLKEM768 &amp; ML-DSA defaults on upgrade
+    </text>
+
+    <!-- Layer 02: Edge, cloud LBs & CAs (UPSTREAM - green accent) -->
+    <rect x="14" y="252" width="532" height="80" rx="3" class="pqc-card-green" />
+    <rect x="14" y="252" width="4" height="80" rx="1" class="pqc-bar-green" />
+    <text x="30" y="275" class="pqc-layer-num-green">02</text>
+    <text x="56" y="275" class="pqc-layer-title">
+      edge, cloud LBs &amp; CAs
+    </text>
+    <rect x="452" y="261" width="82" height="20" rx="2" class="pqc-badge-bg-green" />
+    <text x="493" y="275" text-anchor="middle" class="pqc-badge-green">
+      UPSTREAM
+    </text>
+    <text x="30" y="299" class="pqc-body">
+      Cloudflare, Google Cloud LBs, AWS, WebPKI CAs
+    </text>
+    <text x="30" y="319" class="pqc-muted">
+      already negotiating hybrid TLS 1.3 (0x11ec) today
+    </text>
+
+    <!-- Layer 01: Clients & OS (UPSTREAM - green accent) -->
+    <rect x="14" y="342" width="532" height="80" rx="3" class="pqc-card-green" />
+    <rect x="14" y="342" width="4" height="80" rx="1" class="pqc-bar-green" />
+    <text x="30" y="365" class="pqc-layer-num-green">01</text>
+    <text x="56" y="365" class="pqc-layer-title">
+      browsers, OS &amp; clients
+    </text>
+    <rect x="452" y="351" width="82" height="20" rx="2" class="pqc-badge-bg-green" />
+    <text x="493" y="365" text-anchor="middle" class="pqc-badge-green">
+      UPSTREAM
+    </text>
+    <text x="30" y="389" class="pqc-body">
+      Chrome, Safari, Firefox, iOS, Android, Signal
+    </text>
+    <text x="30" y="409" class="pqc-muted">
+      ships post-quantum key exchange via routine updates
+    </text>
+
+    <!-- Footer note -->
+    <line x1="1" y1="438" x2="559" y2="438" class="pqc-divider" />
+    <text x="14" y="460" class="pqc-footer">
+      not affected: AES-256, ChaCha20, and password hashes
+    </text>
+  </svg>
+  <figcaption class="mt-2.5 text-xs text-neutral-500 dark:text-neutral-400">
+    Most of the post-quantum transition sits in layers 01 through 03. An
+    application team's job in layer 04 is not to write crypto, but to stay out
+    of the way of upstream defaults and track the keys it owns directly.
+  </figcaption>
+</figure>
+
+<style>
+  .pqc-diagram {
+    --d-frame-bg: #f5f5f5;
+    --d-frame-border: #d4d4d4;
+    --d-divider: #e5e5e5;
+    --d-card-bg: #ffffff;
+    --d-card-border-green: #bbf7d0;
+    --d-card-border-amber: #fde68a;
+    --d-green: #166534;
+    --d-green-bar: #16a34a;
+    --d-green-badge-bg: #dcfce7;
+    --d-amber: #92400e;
+    --d-amber-bar: #d97706;
+    --d-amber-badge-bg: #fef3c7;
+    --d-text: #171717;
+    --d-body: #262626;
+    --d-muted: #525252;
+    --d-header: #404040;
+  }
+
+  :global(html.dark) .pqc-diagram {
+    --d-frame-bg: #0d0d0d;
+    --d-frame-border: #262626;
+    --d-divider: #262626;
+    --d-card-bg: #141414;
+    --d-card-border-green: #1f3a29;
+    --d-card-border-amber: #423315;
+    --d-green: #4ade80;
+    --d-green-bar: #22c55e;
+    --d-green-badge-bg: #12291b;
+    --d-amber: #fbbf24;
+    --d-amber-bar: #fbbf24;
+    --d-amber-badge-bg: #2b210d;
+    --d-text: #f5f5f5;
+    --d-body: #d4d4d4;
+    --d-muted: #a3a3a3;
+    --d-header: #a3a3a3;
+  }
+
+  .pqc-diagram svg {
+    font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  }
+
+  .pqc-frame {
+    fill: var(--d-frame-bg);
+    stroke: var(--d-frame-border);
+    stroke-width: 1;
+  }
+
+  .pqc-divider {
+    stroke: var(--d-divider);
+    stroke-width: 1;
+  }
+
+  .pqc-header-title {
+    fill: var(--d-header);
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  .pqc-legend {
+    fill: var(--d-muted);
+    font-size: 11px;
+  }
+
+  .pqc-dot-amber {
+    fill: var(--d-amber-bar);
+  }
+
+  .pqc-dot-green {
+    fill: var(--d-green-bar);
+  }
+
+  .pqc-card-amber {
+    fill: var(--d-card-bg);
+    stroke: var(--d-card-border-amber);
+    stroke-width: 1;
+  }
+
+  .pqc-bar-amber {
+    fill: var(--d-amber-bar);
+  }
+
+  .pqc-card-green {
+    fill: var(--d-card-bg);
+    stroke: var(--d-card-border-green);
+    stroke-width: 1;
+  }
+
+  .pqc-bar-green {
+    fill: var(--d-green-bar);
+  }
+
+  .pqc-layer-num-amber {
+    fill: var(--d-amber);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .pqc-layer-num-green {
+    fill: var(--d-green);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .pqc-layer-title {
+    fill: var(--d-text);
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+
+  .pqc-badge-bg-amber {
+    fill: var(--d-amber-badge-bg);
+  }
+
+  .pqc-badge-amber {
+    fill: var(--d-amber);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .pqc-badge-bg-green {
+    fill: var(--d-green-badge-bg);
+  }
+
+  .pqc-badge-green {
+    fill: var(--d-green);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .pqc-body {
+    fill: var(--d-body);
+    font-size: 12px;
+  }
+
+  .pqc-muted {
+    fill: var(--d-muted);
+    font-size: 11.5px;
+  }
+
+  .pqc-arrow {
+    stroke: var(--d-green-bar);
+    stroke-width: 1.4;
+  }
+
+  .pqc-connector {
+    fill: var(--d-green);
+    font-size: 11.5px;
+    font-weight: 500;
+  }
+
+  .pqc-footer {
+    fill: var(--d-muted);
+    font-size: 11.5px;
+  }
+</style>

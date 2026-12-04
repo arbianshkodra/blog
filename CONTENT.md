@@ -37,6 +37,16 @@ work lessons in the abstract as reusable principles; keep internals out.
   a purge that never reaches the bucket, a lifecycle rule deciding retention
   for the wrong data, and the one-table replacement with hash idempotency
   written at the chokepoint. Do not restate any of those.
+- **Post-quantum migration lives underneath your app** (2026-12-04). When a
+  cryptography panic hits, app teams ask what to rewrite in their code, when
+  almost all of the post-quantum transition happens in browsers, edges,
+  runtimes, and CAs underneath them. Covers asymmetric key exchange vs.
+  unaffected symmetric crypto, the split between US NSS 2027/2030 timelines
+  and commercial NCSC/NIST 2028/2031/2035 timelines, live hybrid TLS 1.3
+  (`0x11ec`) vs. old distro OpenSSL, and the four things an app team actually
+  owns (unpinning legacy TLS configs, watching handshake-size middleboxes,
+  patching base images, and inventorying owned keys). Do not restate any of
+  those.
 
 ## Tier 1 — highest leverage, write first
 
